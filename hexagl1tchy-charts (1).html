@@ -1,0 +1,532 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HexaGL1TCHY | CHARTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{color-scheme:dark;--bg:#080b16;--bg-gradient:linear-gradient(145deg,#070912 0%,#0b1222 48%,#100c20 100%);--orb-blue:rgba(64,115,235,.20);--orb-purple:rgba(130,86,220,.17);--surface:rgba(20,27,43,.48);--surface-hover:rgba(29,39,61,.62);--pill:rgba(21,29,46,.52);--border:rgba(190,210,255,.13);--border-hover:rgba(190,205,255,.27);--text:#f5f7ff;--muted:#a4afc5;--accent:#a5baff;--logo-gradient:linear-gradient(90deg,#f8fafc,#a8c5ff 58%,#c5b5ff);--shadow:0 12px 32px rgba(0,0,0,.24);--shadow-hover:0 16px 36px rgba(0,0,0,.30);--blur:22px;--round-lg:24px;--round-md:18px;--round-pill:9999px;--hero-opacity:.58;--hero-vignette:radial-gradient(ellipse at 20% 42%,rgba(5,8,18,.78),rgba(5,8,18,.25) 60%,transparent 100%);--hero-title-shadow:0 3px 18px rgba(0,0,0,.5);--placeholder:rgba(245,247,255,.48);--thumb-bg:rgba(11,16,29,.5);--active-bg:rgba(155,177,255,.15);--subtray:rgba(14,21,36,.38)}
+body.light-mode{color-scheme:light;--bg:#e8edfb;--bg-gradient:linear-gradient(145deg,#e7edff 0%,#f0ecff 48%,#e3efff 100%);--orb-blue:rgba(91,153,255,.22);--orb-purple:rgba(153,115,239,.19);--surface:rgba(255,255,255,.48);--surface-hover:rgba(255,255,255,.67);--pill:rgba(255,255,255,.53);--border:rgba(255,255,255,.68);--border-hover:rgba(116,98,210,.30);--text:#172038;--muted:#53617a;--accent:#6355bb;--logo-gradient:linear-gradient(90deg,#1e2450,#376bd1 58%,#7652bb);--shadow:0 12px 32px rgba(67,82,130,.12);--shadow-hover:0 16px 36px rgba(67,82,130,.17);--hero-vignette:radial-gradient(ellipse at 20% 42%,rgba(235,241,255,.84),rgba(235,241,255,.25) 60%,transparent 100%);--hero-title-shadow:0 2px 14px rgba(255,255,255,.35);--placeholder:rgba(23,32,56,.48);--thumb-bg:rgba(227,234,249,.56);--active-bg:rgba(113,100,205,.12);--subtray:rgba(255,255,255,.27)}
+body.ash-grey-mode{color-scheme:dark;--bg:#17191b;--bg-gradient:linear-gradient(145deg,#141618 0%,#202326 48%,#191a1d 100%);--orb-blue:rgba(153,163,172,.12);--orb-purple:rgba(139,142,148,.10);--surface:rgba(43,46,49,.62);--surface-hover:rgba(57,60,64,.76);--pill:rgba(40,43,46,.72);--border:rgba(211,216,220,.16);--border-hover:rgba(223,227,230,.30);--text:#f1f2f3;--muted:#b0b5ba;--accent:#c3c9ce;--logo-gradient:linear-gradient(90deg,#f4f5f6,#bdc4ca 58%,#e0e2e4);--shadow:0 12px 32px rgba(0,0,0,.30);--shadow-hover:0 16px 36px rgba(0,0,0,.38);--hero-vignette:radial-gradient(ellipse at 20% 42%,rgba(16,18,20,.82),rgba(16,18,20,.28) 60%,transparent 100%);--placeholder:rgba(241,242,243,.48);--thumb-bg:rgba(32,35,38,.68);--active-bg:rgba(196,203,209,.16);--subtray:rgba(35,38,41,.56)}
+body.pink-mode{color-scheme:dark;--bg:#1d1019;--bg-gradient:linear-gradient(145deg,#1b1018 0%,#291522 48%,#1e1322 100%);--orb-blue:rgba(239,105,164,.17);--orb-purple:rgba(185,100,210,.16);--surface:rgba(55,31,47,.62);--surface-hover:rgba(75,41,63,.76);--pill:rgba(48,29,42,.72);--border:rgba(255,205,228,.16);--border-hover:rgba(255,205,228,.32);--text:#fff4f8;--muted:#d0adbd;--accent:#ffafd0;--logo-gradient:linear-gradient(90deg,#fff4f8,#ffafd0 58%,#e8baff);--shadow:0 12px 32px rgba(0,0,0,.30);--shadow-hover:0 16px 36px rgba(0,0,0,.38);--hero-vignette:radial-gradient(ellipse at 20% 42%,rgba(24,11,19,.82),rgba(24,11,19,.28) 60%,transparent 100%);--placeholder:rgba(255,244,248,.48);--thumb-bg:rgba(36,20,30,.68);--active-bg:rgba(255,175,208,.16);--subtray:rgba(43,24,37,.56)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--bg-gradient);color:var(--text);font-family:'Google Sans',-apple-system,BlinkMacSystemFont,sans-serif;position:relative;transition:background .35s,color .25s}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
+body:before{width:540px;height:540px;background:radial-gradient(circle,var(--orb-blue),transparent 70%);top:-100px;left:12%}
+body:after{width:620px;height:620px;background:radial-gradient(circle,var(--orb-purple),transparent 70%);right:4%;bottom:-180px}
+.global-hero-backdrop{position:fixed;inset:0 0 auto;height:450px;z-index:0;pointer-events:none;transition:transform .15s,opacity .25s}
+.global-hero-image{position:absolute;inset:0;background-image:url('https://lh3.googleusercontent.com/d/1hibfAXT-rcjLPzI9_8w2khGQai3SfxQ6');background-size:cover;background-position:center 22%;opacity:var(--hero-opacity);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.88) 25%,rgba(0,0,0,.48) 58%,rgba(0,0,0,.12) 82%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.88) 25%,rgba(0,0,0,.48) 58%,rgba(0,0,0,.12) 82%,transparent 100%)}
+.global-hero-vignette{position:absolute;inset:0;background:var(--hero-vignette);mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 100%)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(145,160,190,.25);border-radius:var(--round-pill)}::-webkit-scrollbar-thumb:hover{background:rgba(145,160,190,.42)}
+header{position:fixed;top:0;left:0;right:0;height:76px;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;z-index:1000;pointer-events:none}
+.header-left,.header-center,.header-right{pointer-events:auto}
+.header-left{display:flex;align-items:center;flex-shrink:0}
+.header-logo-pill{height:44px;display:flex;align-items:center;padding:0 22px;border-radius:var(--round-pill);background:var(--pill);backdrop-filter:blur(var(--blur)) saturate(145%);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);border:1px solid var(--border);box-shadow:var(--shadow);transition:.25s}
+.header-logo-pill:hover{border-color:var(--border-hover);background:var(--surface-hover)}
+.header-logo{font-weight:800;font-size:18px;letter-spacing:.8px;text-transform:uppercase;background:var(--logo-gradient);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.header-center{flex:1;display:flex;justify-content:center;align-items:center;padding:0 20px;min-width:0}
+.search-bar-wrapper{position:relative;width:100%;max-width:480px;height:44px;display:flex;align-items:center}
+.search-bar-wrapper input{width:100%;height:44px;background:var(--pill);backdrop-filter:blur(var(--blur)) saturate(145%);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);border:1px solid var(--border);border-radius:var(--round-pill);padding:0 20px 0 46px;color:var(--text);font:14px 'Google Sans',sans-serif;box-shadow:var(--shadow);transition:.25s}
+.search-bar-wrapper input::placeholder{color:var(--placeholder)}.search-bar-wrapper input:focus{outline:none;background:var(--surface-hover);border-color:var(--border-hover);box-shadow:0 0 0 3px rgba(130,150,220,.09),var(--shadow)}
+.search-icon-badge{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--accent);display:flex;align-items:center;pointer-events:none;z-index:1}.search-icon-badge svg{width:17px;height:17px;stroke-width:2.2}
+.header-right{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-shrink:0}
+.theme-toggle-pill,.report-circle-pill,.header-profile,.header-icon-group{height:44px;display:flex;align-items:center;background:var(--pill);backdrop-filter:blur(var(--blur)) saturate(145%);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:var(--round-pill);transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.theme-toggle-pill{gap:9px;padding:0 14px;cursor:pointer;user-select:none;color:var(--text)}
+.theme-toggle-pill:hover,.header-profile:hover,.report-circle-pill:hover{background:var(--surface-hover);border-color:var(--border-hover);transform:translateY(-1px);box-shadow:var(--shadow-hover)}
+.theme-icon{width:16px;height:16px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.theme-slider-track{width:38px;height:22px;background:rgba(130,145,170,.24);border-radius:var(--round-pill);position:relative;border:1px solid var(--border);transition:background .3s}
+body.ash-grey-mode .theme-slider-track{background:linear-gradient(90deg,#777d82,#a8adb1)}
+body.pink-mode .theme-slider-track{background:linear-gradient(90deg,#d95f9a,#b778d1)}
+.theme-slider-thumb{width:16px;height:16px;background:#f5f7ff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .3s cubic-bezier(.34,1.4,.64,1);box-shadow:0 1px 4px rgba(0,0,0,.22)}
+body:not(.light-mode) .theme-slider-thumb{transform:translateX(16px)}
+.report-circle-pill{width:44px;border-radius:50%;color:var(--text);align-items:center;justify-content:center;text-decoration:none;flex-shrink:0}.report-circle-pill:hover{color:#f87171;border-color:rgba(248,113,113,.36)}
+.header-profile{gap:10px;font-size:13px;font-weight:700;text-decoration:none;color:inherit;padding:0 16px 0 7px}.header-profile img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+.header-profile span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-icon-group{gap:4px;padding:0 5px}
+.header-icon-btn,.profile-edit-trigger{color:var(--text);background:transparent;width:34px;height:34px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s;cursor:pointer}
+.header-icon-btn:hover,.profile-edit-trigger:hover{background:rgba(130,150,220,.13);color:var(--accent)}
+.profile-edit-trigger svg{width:17px;height:17px}
+.app-body{display:flex;height:100vh;width:100%;position:relative;z-index:1}
+aside{position:fixed;top:88px;left:20px;width:60px;background:var(--pill);backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%);display:flex;flex-direction:column;padding:10px 6px;border:1px solid var(--border);border-radius:32px;height:fit-content;z-index:950;overflow:hidden;box-shadow:var(--shadow);transition:width .3s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s,box-shadow .3s}
+aside:hover{width:198px;border-color:var(--border-hover);background:var(--surface-hover);box-shadow:var(--shadow-hover)}
+.nav-group-primary,.nav-group-secondary{display:flex;flex-direction:column;gap:5px;width:100%}.nav-divider-gap{height:1px;width:calc(100% - 16px);margin:10px auto 8px;background:linear-gradient(90deg,transparent,var(--border),transparent);flex-shrink:0}
+.nav-group-secondary{background:var(--subtray);border:1px solid var(--border);border-radius:26px;padding:5px}
+.nav-link{display:flex;align-items:center;justify-content:flex-start;width:100%;height:40px;padding:0;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;border-radius:var(--round-pill);transition:background .2s,color .2s,border-color .2s;cursor:pointer;background:transparent;white-space:nowrap;overflow:hidden;border:1px solid transparent}
+.nav-group-secondary .nav-link{height:36px}.nav-icon-slot{width:46px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.nav-group-secondary .nav-icon-slot{width:36px}
+.nav-label{opacity:0;transform:translateX(-5px);transition:opacity .2s,transform .2s;padding-right:16px}aside:hover .nav-label{opacity:1;transform:translateX(0)}
+.nav-link:hover{background:rgba(150,170,230,.10);border-color:var(--border);color:var(--text)}.nav-link.active{background:var(--active-bg);border-color:var(--border);color:var(--text);font-weight:700}
+.nav-link.glitchy-pinned{background:linear-gradient(135deg,rgba(70,125,220,.22),rgba(130,95,205,.24));border-color:rgba(160,175,245,.27);color:var(--text);font-weight:700}
+.nav-icon{width:19px;height:19px;color:inherit;flex-shrink:0}.avatar-icon{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border)}
+.sidebar-user-profile{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:10px;padding:7px 8px;flex-shrink:0;border:1px solid var(--border);border-radius:18px;background:var(--subtray);color:var(--text);cursor:pointer;text-align:left;overflow:hidden;transition:background .2s,border-color .2s}
+.sidebar-user-profile:hover{background:var(--active-bg);border-color:var(--border-hover)}
+.sidebar-user-profile>img{width:30px;height:30px;flex:0 0 30px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+.sidebar-user-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;opacity:0;transform:translateX(-5px);transition:opacity .2s,transform .2s}
+.sidebar-user-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}
+.sidebar-user-copy small{color:var(--muted);font-size:10px}
+aside:hover .sidebar-user-copy{opacity:1;transform:translateX(0)}
+main{flex:1;padding:88px 0 64px 86px;overflow-y:auto;overflow-x:hidden;background:transparent;display:flex;flex-direction:column;gap:44px;width:100%;position:relative}
+.content-wrapper{width:100%;max-width:1560px;padding:0 32px;display:flex;flex-direction:column;gap:44px}.content-row{width:100%;position:relative;z-index:1}
+.icon-grid-container{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;width:100%}
+.icon-card{color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;background:var(--surface);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);border:1px solid var(--border);padding:10px;border-radius:var(--round-md);transition:background .25s,border-color .25s,box-shadow .25s,transform .25s;min-width:0;box-shadow:var(--shadow)}
+.icon-card:hover{background:var(--surface-hover);border-color:var(--border-hover);transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.icon-box{aspect-ratio:1;width:100%;border-radius:12px;overflow:hidden;margin-bottom:9px;background:var(--thumb-bg);border:1px solid var(--border)}
+.icon-box img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.icon-card:hover .icon-box img{transform:scale(1.04)}
+.icon-card.widescreen{grid-column:span 2}.icon-card.widescreen .icon-box{aspect-ratio:16/9}
+.icon-title{font-size:12px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.icon-genre{font-size:11px;font-weight:500;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;margin-top:3px}
+.profile-settings-overlay{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:18px;background:rgba(4,7,16,.58);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:1;visibility:visible;transition:opacity .22s,visibility .22s}
+.profile-settings-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.profile-settings-dialog{width:min(520px,100%);max-height:min(88vh,780px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding:25px;border:1px solid var(--border);border-radius:25px;background:var(--surface);color:var(--text);box-shadow:0 25px 80px rgba(0,0,0,.38);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);animation:profileDialogIn .22s cubic-bezier(.2,.8,.2,1)}
+.profile-settings-dialog::-webkit-scrollbar{width:8px}.profile-settings-dialog::-webkit-scrollbar-track{margin:18px 0;background:transparent}.profile-settings-dialog::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 48%,transparent);border:2px solid transparent;background-clip:padding-box;border-radius:99px}.profile-settings-dialog::-webkit-scrollbar-thumb:hover{background:var(--accent);border:2px solid transparent;background-clip:padding-box}
+@keyframes profileDialogIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.profile-settings-heading{position:sticky;top:-25px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:-25px -25px 20px;padding:25px 25px 15px;background:var(--surface);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:25px 25px 0 0}
+.profile-settings-heading h2{font-size:21px;letter-spacing:-.5px}.profile-settings-heading p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
+.profile-settings-close{position:relative;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:12px;background:var(--pill);color:var(--muted);cursor:pointer;font-size:0;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.profile-settings-close:before,.profile-settings-close:after{content:"";position:absolute;width:14px;height:1.7px;border-radius:2px;background:currentColor}.profile-settings-close:before{transform:rotate(45deg)}.profile-settings-close:after{transform:rotate(-45deg)}
+.profile-settings-close:hover{background:var(--active-bg);border-color:var(--border-hover);color:var(--text);transform:rotate(4deg)}
+.profile-settings-section{padding-top:17px;margin-top:17px;border-top:1px solid var(--border)}
+.profile-settings-section-title{margin:0 0 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.profile-preview{display:flex;align-items:center;gap:13px;padding:13px;margin-bottom:20px;border:1px solid var(--border);border-radius:16px;background:var(--pill)}
+.profile-preview img{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:50%;border:1px solid var(--border)}
+.profile-preview strong{display:block;font-size:14px}.profile-preview small{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+.profile-setting-field{display:block;margin:15px 0}
+.profile-setting-field>span{display:block;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--text)}
+.profile-setting-field input[type=text],.profile-setting-field select{width:100%;height:42px;padding:0 13px;border:1px solid var(--border);border-radius:11px;background:var(--pill);color:var(--text);font:inherit;outline:none}
+.profile-setting-field input[type=text]:focus,.profile-setting-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.profile-setting-field input[type=file]{display:block;width:100%;padding:11px;border:1px dashed var(--border-hover);border-radius:11px;background:var(--pill);color:var(--muted);font:11px 'Google Sans',sans-serif}
+.profile-setting-field input[type=color]{width:54px;height:34px;padding:3px;border:1px solid var(--border);border-radius:9px;background:var(--pill);cursor:pointer}
+.profile-setting-field input[type=range]{width:100%;height:7px;accent-color:var(--accent);cursor:pointer}
+.profile-setting-field input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);vertical-align:middle}
+.profile-settings-danger{margin-right:auto!important;color:#e58b96!important}
+.profile-setting-help{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}
+.profile-settings-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:21px}
+.profile-settings-actions button{min-height:39px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--pill);color:var(--text);font:650 12px 'Google Sans',sans-serif;cursor:pointer}
+.profile-settings-actions .save-profile-button{background:var(--play-bg,#f4f6ff);color:var(--play-color,#101526);border-color:transparent}
+.profile-settings-status{min-height:16px;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.5}
+#user-background-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.24}
+body.has-custom-background{background:transparent!important}
+body.has-custom-background:before,body.has-custom-background:after,body.has-custom-background .global-hero-backdrop{display:none!important}
+body.has-custom-background #user-background-layer{z-index:0}
+body.has-custom-background .app-body{background:transparent}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media(max-width:1260px){.icon-grid-container{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){aside{top:auto;bottom:12px;left:12px;right:12px;width:auto!important;height:56px;flex-direction:row;padding:4px 8px;border-radius:var(--round-pill);justify-content:space-around;overflow-x:auto}.nav-group-primary,.nav-group-secondary{flex-direction:row;width:auto;background:transparent;border:none;box-shadow:none;padding:0;gap:4px}.nav-divider-gap{width:1px;height:24px;margin:auto 4px}.nav-link{width:42px;height:42px;border-radius:var(--round-pill)}.nav-icon-slot{width:42px}.nav-label{display:none}.sidebar-user-profile{width:42px;min-width:42px;height:42px;min-height:42px;margin:0;padding:5px;border-radius:50%;justify-content:center}.sidebar-user-profile>img{width:30px;height:30px;flex-basis:30px}.sidebar-user-copy{display:none}main{padding:78px 0 80px;gap:32px}.content-wrapper{padding:0 20px;gap:32px}header{padding:10px 12px;height:66px}.header-logo-pill{padding:0 13px;height:40px}.header-logo{font-size:14px}.search-bar-wrapper,.search-bar-wrapper input{height:40px}.theme-toggle-pill,.header-profile,.header-icon-group{height:40px}.report-circle-pill{width:40px;height:40px}.header-center{padding:0 8px}.header-right{gap:6px}.header-profile span{display:none}.header-profile{padding:0 5px}}
+@media(max-width:600px){.icon-grid-container{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.content-wrapper{padding:0 14px}.header-logo-pill{padding:0 10px}.header-logo{font-size:12px}.header-center{padding:0 5px}.header-right{gap:4px}.theme-toggle-pill{padding:0 9px;gap:5px}.header-icon-group{padding:0 3px}.header-icon-btn{width:30px}.icon-card.widescreen{grid-column:span 2}.profile-settings-dialog{padding:21px}.profile-settings-heading{top:-21px;margin:-21px -21px 18px;padding:21px 21px 14px}}
+@media(max-width:400px){.icon-grid-container{grid-template-columns:repeat(2,minmax(0,1fr))}.icon-card.widescreen{grid-column:span 2}.header-logo{font-size:10px}.theme-toggle-pill{display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.header-logo-pill,.search-bar-wrapper input,.theme-toggle-pill,.report-circle-pill,.header-profile,.header-icon-group,aside,.nav-group-secondary,.icon-card,.profile-settings-dialog{background:rgba(20,25,40,.9)}body.light-mode .header-logo-pill,body.light-mode .search-bar-wrapper input,body.light-mode .theme-toggle-pill,body.light-mode .report-circle-pill,body.light-mode .header-profile,body.light-mode .header-icon-group,body.light-mode aside,body.light-mode .nav-group-secondary,body.light-mode .icon-card,body.light-mode .profile-settings-dialog{background:rgba(248,250,255,.94)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="user-background-layer" aria-hidden="true"></div>
+<div class="global-hero-backdrop" id="hero-backdrop"><div class="global-hero-image"></div><div class="global-hero-vignette"></div></div>
+
+<div class="profile-settings-overlay is-hidden" id="profile-settings-overlay">
+  <section class="profile-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-settings-title">
+    <div class="profile-settings-heading">
+      <div><h2 id="profile-settings-title">Personalise your profile</h2><p>Your profile and background are saved in this browser and can be read by your other HexaGL1TCHY pages on the same site origin.</p></div>
+      <button class="profile-settings-close" id="close-profile-settings" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="profile-preview"><img id="profile-preview-image" alt="Profile preview" src="https://lh3.googleusercontent.com/d/1VCc3e9udIs1ynYNUjaBY_MnsIfUwrLPL"><div><strong id="profile-preview-name">Guest</strong><small>Profile preview</small></div></div>
+    <div class="profile-settings-section">
+      <h3 class="profile-settings-section-title">Your profile</h3>
+      <label class="profile-setting-field"><span>Display name</span><input id="profile-name-input" type="text" maxlength="32" placeholder="Enter your display name" autocomplete="nickname"></label>
+      <label class="profile-setting-field"><span>Profile picture</span><input id="profile-image-input" type="file" accept="image/*"><small class="profile-setting-help">Choose an image from your device. It will be resized before being saved.</small></label>
+    </div>
+    <div class="profile-settings-section">
+      <h3 class="profile-settings-section-title">Appearance</h3>
+      <label class="profile-setting-field"><span>Interface theme</span><select id="profile-theme-input"><option value="dark">Dark</option><option value="light">Light</option><option value="ash">Ash grey</option><option value="pink">Pink</option></select><small class="profile-setting-help">Your theme is saved and reused on pages that support these theme settings.</small></label>
+      <label class="profile-setting-field"><span>Accent colour</span><input id="accent-color-input" type="color" value="#a5b4fc"><small class="profile-setting-help">Changes the main accent colour across supported pages.</small></label>
+    </div>
+    <div class="profile-settings-section">
+      <h3 class="profile-settings-section-title">Page background</h3>
+      <label class="profile-setting-field"><span>Background image</span><input id="background-image-input" type="file" accept="image/*"><small class="profile-setting-help">Upload a background image for the platform.</small></label>
+      <label class="profile-setting-field"><span>Background position</span><select id="background-position-input"><option value="center">Centre</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+      <label class="profile-setting-field"><span>Background visibility</span><input id="background-opacity-input" type="range" min="0" max="50" step="1" value="24"><small class="profile-setting-help"><span id="background-opacity-value">24%</span> visibility. Lower it if your background makes text harder to read.</small></label>
+      <label class="profile-setting-field"><span><input id="reduce-motion-input" type="checkbox"> Reduce interface motion</span><small class="profile-setting-help">Reduces animated transitions and movement on this page.</small></label>
+    </div>
+    <div class="profile-settings-actions">
+      <button id="reset-profile-settings-button" class="profile-settings-danger" type="button">Reset personalisation</button>
+      <button id="reset-background-button" type="button">Remove background</button>
+      <button id="save-profile-button" class="save-profile-button" type="button">Save changes</button>
+    </div>
+    <p class="profile-settings-status" id="profile-settings-status" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<header>
+  <div class="header-left"><div class="header-logo-pill"><div class="header-logo">HEXAGL1TCHY</div></div></div>
+  <div class="header-center"><div class="search-bar-wrapper"><span class="search-icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></span><input type="text" id="global-search" placeholder="Search" aria-label="Search games"></div></div>
+  <div class="header-right">
+    <button class="theme-toggle-pill" id="theme-toggle" title="Switch Dark / Light Mode" aria-label="Toggle dark or light theme" type="button"><span class="theme-icon" id="theme-icon-holder"><i data-lucide="moon"></i></span><div class="theme-slider-track" aria-hidden="true"><div class="theme-slider-thumb"></div></div></button>
+    <a href="https://sites.google.com/view/gl1tchy/more/report" class="report-circle-pill" title="Report an Issue" aria-label="Report an issue"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flag" aria-hidden="true" class="lucide lucide-flag"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></svg></a>
+    <a href="https://sites.google.com/view/gl1tchy/about" class="header-profile"><img data-image-key="profile" alt="Profile" src="https://lh3.googleusercontent.com/d/1VCc3e9udIs1ynYNUjaBY_MnsIfUwrLPL"><span class="profile-name" id="header-profile-name">Guest</span></a>
+    <div class="header-icon-group">
+      <button class="profile-edit-trigger" id="open-profile-settings" type="button" aria-label="Edit profile and background" title="Edit profile and background"><i data-lucide="user-round-pen"></i></button>
+      <a href="https://sites.google.com/view/gl1tchy/details" class="header-icon-btn" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+      <a href="https://sites.google.com/view/gl1tchy/updates" class="header-icon-btn" aria-label="Notifications"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></a>
+    </div>
+  </div>
+</header>
+
+<div class="app-body">
+<aside>
+  <div class="nav-group-primary">
+    <a href="https://sites.google.com/view/gl1tchy" class="nav-link"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" aria-hidden="true" class="lucide lucide-home nav-icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="nav-label">Home</span></a>
+    <a href="https://sites.google.com/view/gl1tchy/charts" class="nav-link active"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-2" aria-hidden="true" class="lucide lucide-bar-chart-2 nav-icon"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg></span><span class="nav-label">Charts</span></a>
+    <a href="https://sites.google.com/view/gl1tchy/about" class="nav-link glitchy-pinned"><span class="nav-icon-slot"><img data-image-key="profile" src="https://lh3.googleusercontent.com/d/1VCc3e9udIs1ynYNUjaBY_MnsIfUwrLPL" class="avatar-icon" alt="About"></span><span class="nav-label">About</span></a>
+    <a href="https://sites.google.com/view/gl1tchy/stream" class="nav-link"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clapperboard" aria-hidden="true" class="lucide lucide-clapperboard nav-icon"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg></span><span class="nav-label">Stream</span></a>
+    <a href="https://sites.google.com/view/gl1tchy/more" class="nav-link"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="more-horizontal" aria-hidden="true" class="lucide lucide-more-horizontal nav-icon"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></span><span class="nav-label">More</span></a>
+  </div>
+  <div class="nav-divider-gap"></div>
+  <div class="nav-group-secondary">
+    <a href="https://sites.google.com/view/gl1tchy/updates" class="nav-link"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell nav-icon"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></span><span class="nav-label">Updates</span></a>
+    <a href="https://sites.google.com/view/gl1tchy/more/engine" class="nav-link"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cpu" aria-hidden="true" class="lucide lucide-cpu nav-icon"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></span><span class="nav-label">Engine</span></a>
+    <a href="https://sites.google.com/view/gl1tchy/more/terms-conditions" class="nav-link"><span class="nav-icon-slot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text nav-icon"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><span class="nav-label">T&amp;C's</span></a>
+  </div>
+  <button class="sidebar-user-profile" id="sidebar-user-profile" type="button" aria-label="Edit your profile" title="Edit your profile">
+    <img data-image-key="profile" id="sidebar-profile-image" alt="Your profile picture" src="https://lh3.googleusercontent.com/d/1VCc3e9udIs1ynYNUjaBY_MnsIfUwrLPL">
+    <span class="sidebar-user-copy"><strong id="sidebar-profile-name">Guest</strong><small>My profile</small></span>
+  </button>
+</aside>
+<main id="main-scroll">
+  <div class="content-wrapper"><div id="game-rows-container"></div></div>
+</main>
+</div>
+
+<script>
+const regularGames = [
+{title:"Survival Race",genre:"Multiplayer Compete",url:"https://sites.google.com/view/eclipx/survival-race",img:"https://lh3.googleusercontent.com/d/1xF71BffQBq1WieJfx-0Q127ZN4W8bU_Z"},
+{title:"Deltarune",genre:"Role Play",url:"https://sites.google.com/view/eclipx/deltarune",img:"https://lh3.googleusercontent.com/d/1FVuVw8YUvwXShfqJrgbLpsYdzRfRBlG0"},
+{title:"Draw Climber",genre:"Levels",url:"https://sites.google.com/view/eclipx/draw-climber",img:"https://lh3.googleusercontent.com/d/1NXFgPJ32DoDvuFpBBumq1ZnEIDXLhY3W"},
+{title:"FNAF",genre:"Horror",url:"https://sites.google.com/view/eclipx/fnaf",img:"https://lh3.googleusercontent.com/d/1_S8LfAF0Wy-uyqqWQ2NT4hI_mlaZqTAv"},
+{title:"Granny 1",genre:"Horror",url:"https://sites.google.com/view/eclipx/granny-1",img:"https://lh3.googleusercontent.com/d/1kEo4HKYaYUFdBqo74fDJ16Nh5J0glFuq"},
+{title:"Granny 2",genre:"Horror",url:"https://sites.google.com/view/eclipx/granny-2",img:"https://lh3.googleusercontent.com/d/1ZGPL4WAEyfRb_o1l9w7o9ns4Gf64FGP_"},
+{title:"Grow A Garden",genre:"Simulator",url:"https://sites.google.com/view/eclipx/grow-a-garden",img:"https://lh3.googleusercontent.com/d/1pRF9u0xI6rQ1ZYTfpxqvMwcH2FxHtbnr"},
+{title:"Minecraft",genre:"Survival, Open-world Sandbox",url:"https://sites.google.com/view/eclipx/minecraft",img:"https://lh3.googleusercontent.com/d/1G3TZ6OkSdRDO7lSWJ00qfqrqyZ6tSWR2"},
+{title:"Melon",genre:"Sandbox",url:"https://sites.google.com/view/eclipx/melon",img:"https://lh3.googleusercontent.com/d/1zYYHNtkWECUvVilsO0WzmFM5o63RvWPn"},
+{title:"Paper",genre:"IO",url:"https://sites.google.com/view/eclipx/paper",img:"https://lh3.googleusercontent.com/d/1mzhA_2zm2sA_ecQ0EfICw4czTAc4Z3LQ"},
+{title:"Miku Colorful Stage",genre:"Featured",url:"https://sites.google.com/view/eclipx/miku-colorful-stage",img:"https://lh3.googleusercontent.com/d/1bHZjRj418FFg8tVUtI1_l0-HoQdujmp1"},
+{title:"Snowball",genre:"IO",url:"https://sites.google.com/view/eclipx/snowfall",img:"https://lh3.googleusercontent.com/d/1RbIxwuSdM9HGj7kdJmSKL256iVbhq_Xz"},
+{title:"Boba Simulator",genre:"Simulator",url:"https://sites.google.com/view/eclipx/boba-simulator",img:"https://lh3.googleusercontent.com/d/1CeoE6ps9j8zBbEvJsGa5NDwaZthj0Kap"},
+{title:"Bottle Cracks",genre:"Action",url:"https://sites.google.com/view/eclipx/bottle-cracks",img:"https://lh3.googleusercontent.com/d/1OrqSWQNTHObyLIx4TH8AHRenSRHQ6Jlo"},
+{title:"Bunnyland",genre:"Platformer",url:"https://sites.google.com/view/eclipx/bunnyland",img:"https://lh3.googleusercontent.com/d/1sNaGSwRt33uWtoF-JbnsgWPEc6UvedET"},
+{title:"Amorphus",genre:"Action",url:"https://sites.google.com/view/eclipx/amorphus",img:"https://lh3.googleusercontent.com/d/1UvF_72-N6JYC4ujim0dLJOFAZfNn4Mh3"},
+{title:"Brotato",genre:"Arena",url:"https://sites.google.com/view/eclipx/brotato",img:"https://lh3.googleusercontent.com/d/1lcI5LqKy5T0NY6deeclwd1HahGCbY0Bh"},
+{title:"Chickenwar",genre:"Arena",url:"https://sites.google.com/view/eclipx/chickenwar",img:"https://lh3.googleusercontent.com/d/1JrvmL89ZOa3uJAwceYlVO1Q5wezRBhj1"},
+{title:"Coffee Maker",genre:"Simulator",url:"https://sites.google.com/view/eclipx/coffee-maker",img:"https://lh3.googleusercontent.com/d/1RekizLKHot9hizx5R1acaiZH7LLrm5qr"},
+{title:"Doge Miner",genre:"Simulator",url:"https://sites.google.com/view/eclipx/doge-miner",img:"https://lh3.googleusercontent.com/d/1BVUaklA2ZlY-dSSVKmhG1_iQuGMP4Piw"},
+{title:"Dumb Ways To Die",genre:"Action, Puzzle",url:"https://sites.google.com/view/eclipx/dumb-ways-to-die",img:"https://lh3.googleusercontent.com/d/1f9-K3xtQWwGBnv_3aJ8tpexb7MjtQoy7"},
+{title:"Dunk Shot",genre:"Sport",url:"https://sites.google.com/view/eclipx/dunk-shot",img:"https://lh3.googleusercontent.com/d/1QEEF09IDA24V7fvH9v--6_s2JoXPB-Vb"},
+{title:"Evil Glitch",genre:"Unknown…",url:"https://sites.google.com/view/eclipx/evil-glitch",img:"https://lh3.googleusercontent.com/d/1S9BjqC_CUgvA1GaMEm3D3y9oZKypFqC6"},
+{title:"Car Rush",genre:"Driving",url:"https://sites.google.com/view/eclipx/car-rush",img:"https://lh3.googleusercontent.com/d/1oOUysgaf4oEKw_qJARMAKcaZpoRzGH-l"},
+{title:"As Duty Demands",genre:"Horror",url:"https://sites.google.com/view/eclipx/as-duty-demands",img:"https://lh3.googleusercontent.com/d/1fOqrzyrgMuKEwoe-L2V4VESXcqlh9T_W"},
+{title:"Among Us",genre:"Detective, Role Play",url:"https://sites.google.com/view/eclipx/among-us",img:"https://lh3.googleusercontent.com/d/10R9vbu7Y4SYToKGOY_EwLtTcH1NgYFAf"},
+{title:"Sonic",genre:"Platformer",url:"https://sites.google.com/view/eclipx/sonic",img:"https://lh3.googleusercontent.com/d/1to3OZelsOHdmVNOXh1MPlrZtVfCTpZtF"},
+{title:"Tzusuki",genre:"Puzzle",url:"https://sites.google.com/view/eclipx/tzusuki",img:"https://lh3.googleusercontent.com/d/17zoDNWmhI5FcWJeZPjnTaEWxm05TeK8M"},
+{title:"Traffic Jam",genre:"Levels",url:"https://sites.google.com/view/eclipx/traffic-jam",img:"https://lh3.googleusercontent.com/d/1N-_VW8FTykBFykQOBmGCHQ_tT3Akztxl"},
+{title:"Volley Random",genre:"Sport",url:"https://sites.google.com/view/eclipx/volley-random",img:"https://lh3.googleusercontent.com/d/1OZqPOB-goMtDf-HpG4r_TKCsRKBd6mAM"},
+{title:"Battles",genre:"Arena",url:"https://sites.google.com/view/eclipx/battles",img:"https://lh3.googleusercontent.com/d/1wslK0hWZ-opYwpRfC4lF937OKw8EjmCc"},
+{title:"Idle Miners",genre:"Simulator",url:"https://sites.google.com/view/eclipx/idle-miners",img:"https://lh3.googleusercontent.com/d/1fxy5_q7Nwvg1CdHG5ocm9eyShIC5kAgm"},
+{title:"Infinite Craft",genre:"Sandbox",url:"https://sites.google.com/view/eclipx/infinite-craft",img:"https://lh3.googleusercontent.com/d/1GTUwAbtNTYN36KygQfVrvUQFvkgP8Ixb"},
+{title:"Pong",genre:"Arcade",url:"https://sites.google.com/view/eclipx/pong",img:"https://lh3.googleusercontent.com/d/1h5m8Ct3xrHb-OsWiTnO0VEVmSZKH8HbY"},
+{title:"Age Of War",genre:"Strategy",url:"https://sites.google.com/view/eclipx/age-of-war",img:"https://lh3.googleusercontent.com/d/1L1JvizvhUxAeZNAyYkuD-d3R0hTwwQ-Q"},
+{title:"Banana Simulator",genre:"Simulation",url:"https://sites.google.com/view/eclipx/banana-simulator",img:"https://lh3.googleusercontent.com/d/1xZh5Gz-tpqmN9nL8XyQSxAYVad_0mLtf"},
+{title:"Chess Classic",genre:"Strategy",url:"https://sites.google.com/view/eclipx/chess-classic",img:"https://lh3.googleusercontent.com/d/1iHSeBdcBRh6yVesoCJNa68HjlXns0_B8"},
+{title:"Cluster Truck",genre:"Platformer",url:"https://sites.google.com/view/eclipx/cluster-truck",img:"https://lh3.googleusercontent.com/d/1rufT9DOLfHZSmaTcEDtFMapSp2hHo4OA"},
+{title:"CounterSnipe",genre:"Shooter",url:"https://sites.google.com/view/eclipx/countersnipe",img:"https://lh3.googleusercontent.com/d/1PwBTp2V2k2jDjLWzXxsGj1F7gGmxU1M6"},
+{title:"Geometry Vibes",genre:"Platformer",url:"https://sites.google.com/view/eclipx/geometry-vibes",img:"https://lh3.googleusercontent.com/d/1Jer_6r_ZqK4OPgUjceREV8Q4JhmbzthO"},
+{title:"Google Dino",genre:"Endless Runner",url:"https://sites.google.com/view/eclipx/google-dino",img:"https://lh3.googleusercontent.com/d/1MKOeV6PyjIL_HMWi0B41zjkEHN9xiJuW"},
+{title:"Gunsmoke",genre:"Action",url:"https://sites.google.com/view/eclipx/gunsmoke",img:"https://lh3.googleusercontent.com/d/1ZhpUZrZbcnM6HSuHjNVwVLqLotxtSXWu"},
+{title:"Happywheels",genre:"Ragdoll",url:"https://sites.google.com/view/eclipx/happywheels",img:"https://lh3.googleusercontent.com/d/1lTdqTOO1iNaiCRIGrRbs9u6mzyQv3ATV"},
+{title:"Car Driving",genre:"Driving",url:"https://sites.google.com/view/eclipx/car-driving",img:"https://lh3.googleusercontent.com/d/1hmPvuff5vjQfPoo5n50Ofd5kE5-FzBZE"},
+{title:"We Become What We Behold",genre:"Social Media",url:"https://sites.google.com/view/eclipx/we-become-what-we-behold",img:"https://lh3.googleusercontent.com/d/15fHB57J66AMIFNeazoCIkhPgLce7-0Yy"},
+{title:"Slither",genre:"IO",url:"https://sites.google.com/view/eclipx/slither",img:"https://lh3.googleusercontent.com/d/1rNcvbeFeyFoAaLpO4l3Ko8pqeFkXpsue"},
+{title:"Angry Birds",genre:"Puzzle",url:"https://sites.google.com/view/eclipx/angry-birds",img:"https://lh3.googleusercontent.com/d/15UTDX5bsKT9rWJ4h4f8-iK7Ax7BXTbWf"},
+{title:"2048",genre:"Puzzle",url:"https://sites.google.com/view/eclipx/2048",img:"https://lh3.googleusercontent.com/d/1AqgXOCfsjtIlu7R6LR3yECaD4F7ChqCX"},
+{title:"1-1 Soccer",genre:"Sport",url:"https://sites.google.com/view/eclipx/1-1-soccer",img:"https://lh3.googleusercontent.com/d/1H3xxBW6J8C6HXaE7vse-bHroBl1wNLyj"},
+{title:"Agar.IOIO",genre:"IO",url:"https://sites.google.com/view/eclipx/agar.io",img:"https://lh3.googleusercontent.com/d/1qXgISTzii4YYS_VVJ2TS2pbsf15ewXDw"},
+{title:"Mini Battles",genre:"Action",url:"https://sites.google.com/view/eclipx/mini-battles",img:"https://lh3.googleusercontent.com/d/1nKjPKtJHBqXvuwYaTzn-pu5PbgNZ11Ou"},
+{title:"99 Balls",genre:"Puzzle",url:"https://sites.google.com/view/eclipx/99-balls",img:"https://lh3.googleusercontent.com/d/1FooMhyqbaNqGJdmam7uHVcNPHIQ6yrVb"},
+{title:"Nitro.car",genre:"Driving, Open-world",url:"https://sites.google.com/view/eclipx/nitro-car",img:"https://lh3.googleusercontent.com/d/1RFXBk91F_mHsY4QooERoxTNoDqgNWD8p"},
+{title:"Cookie Clicker",genre:"Simulator",url:"https://sites.googleusercontent.com/d/1MW8XALO85UXKUli9YDZuuV3exmK_ChQd"},
+{title:"DIY Phone",genre:"Mobile",url:"https://sites.google.com/view/eclipx/diy-phone",img:"https://lh3.googleusercontent.com/d/1sjLNCW_YiNzpw9BH8y8ffIY-3nPynJJE"},
+{title:"Basket Random",genre:"Sport",url:"https://sites.google.com/view/eclipx/basket-random",img:"https://lh3.googleusercontent.com/d/1B6KN8n0I3A3bXhqR3T33tkZbCxfVGimt"},
+{title:"Soccer Random",genre:"Sport",url:"https://sites.google.com/view/eclipx/soccer-random",img:"https://lh3.googleusercontent.com/d/1NaWngL6Lm5MjRjwB4R8HI6oZOE-xMx_E"},
+{title:"Boxing Random",genre:"Sport",url:"https://sites.google.com/view/eclipx/boxing-random",img:"https://lh3.googleusercontent.com/d/1bq3QMeFq80WhfCrO3CqmoUb3-e-EfpwJ"},
+{title:"Nut Sort",genre:"Mobile",url:"https://sites.google.com/view/eclipx/nut-sort",img:"https://lh3.googleusercontent.com/d/14SmNnGKNesFUTlCRrsJ11Aw2xYNDFzVA"},
+{title:"World Guessr",genre:"TO BE FIXED",url:"https://sites.google.com/view/eclipx/world-guessr",img:"https://lh3.googleusercontent.com/d/17vGV5BMS2c2yVvEDqjiOedisJwbeFyWi"},
+{title:"Drive Quest",genre:"Driving",url:"https://sites.google.com/view/eclipx/drive-quest",img:"https://lh3.googleusercontent.com/d/1q1wdh_Kynkn4LabU3M1-S6flCeUiD5MA"},
+{title:"Keyboard Escape",genre:"Obstacle, Simulator",url:"https://sites.google.com/view/eclipx/keyboard-escape",img:"https://lh3.googleusercontent.com/d/1UjoXbVqWEh6dOc823tWOewgItVogXBxU"},
+{title:"Needle Finder",genre:"Simulator",url:"https://sites.google.com/view/eclipx/needle-finder",img:"https://lh3.googleusercontent.com/d/1h-4duf4xGDdIkaokg0whaYGNnpU0uDnT"},
+{title:"Solitaire",genre:"Classic",url:"https://sites.google.com/view/eclipx/solitaire",img:"https://lh3.googleusercontent.com/d/1xCJ_LyvE8qAlEgGBgpdImhbOaqhji_wp"},
+{title:"99NITF",genre:"Horror, Survival",url:"https://sites.google.com/view/eclipx/99nitf",img:"https://lh3.googleusercontent.com/d/1UccT7GmOp6u_U3AgBT_lOYwl55Yy8uEi"},
+{title:"Friday Night Funkin",genre:"Rythm",url:"https://sites.google.com/view/eclipx/friday-night-funkin",img:"https://lh3.googleusercontent.com/d/1-hjnrzAUSxY6i1VswLK72O9I7aDpzLk9"},
+{title:"Deadly Descent",genre:"Driving",url:"https://sites.google.com/view/eclipx/deadly-descent",img:"https://lh3.googleusercontent.com/d/1Or07Ytqhg52DjAgR_EKmKVH7OWOrZiZ9"},
+{title:"1v1",genre:"Action",url:"https://sites.google.com/view/eclipx/1v1",img:"https://lh3.googleusercontent.com/d/1o2xdo54l94k_3ZW_nW0izutt47UstLpD"},
+{title:"99 Bricks",genre:"Puzzle",url:"https://sites.googleusercontent.com/d/1C-eMKH8bMLBtTPsls7Pf4uzKnawzu2xq"},
+{title:"Warehouse Wobble",genre:"IO",url:"https://sites.google.com/view/eclipx/warehouse-wobble",img:"https://lh3.googleusercontent.com/d/1sUfBAyamUwIw9C5ouCY0AJdC4F1paU4P"},
+{title:"Rocket Goal",genre:"Driving, Sport",url:"https://sites.google.com/view/eclipx/rocket-goal",img:"https://lh3.googleusercontent.com/d/1GMH9NifzzTCbrqTAmdUBMbagZgfppm6Y"},
+{title:"Space Wars",genre:"Action",url:"https://sites.google.com/view/eclipx/space-wars",img:"https://lh3.googleusercontent.com/d/1tJSwOQzQk6_4o-GFsKCse8xU0_DDg48B"},
+{title:"Order Of Masks",genre:"Story",url:"https://sites.google.com/view/eclipx/order-of-masks",img:"https://lh3.googleusercontent.com/d/1LBjKnbd1iadJF4fL202mwbebzGTBFOI3"},
+{title:"Dune Dash",genre:"IO, Race",url:"https://sites.google.com/view/eclipx/dune-dash",img:"https://lh3.googleusercontent.com/d/1sJqukQI-V02LmXFJSfLwj-4L5gX0kHCj"},
+{title:"Soccer Lat",genre:"Sport",url:"https://sites.google.com/view/eclipx/soccer-lat",img:"https://lh3.googleusercontent.com/d/1HfV1Dmc0H2WOYUdOhwudVbvAFmh5RjK6"},
+{title:"Paper Doll",genre:"Roleplay",url:"https://sites.google.com/view/eclipx/paper-doll",img:"https://lh3.googleusercontent.com/d/1V0Ip0nIgA40cDq2RLdFVOZcUBb0vkzxh"},
+{title:"My Little Pony",genre:"Story",url:"https://sites.google.com/view/eclipx/my-little-pony",img:"https://lh3.googleusercontent.com/d/1WskSvW1f-XB4empak-Z-MZH5VkKcJJ8g"},
+{title:"Colour Sort",genre:"Puzzle, Mobile",url:"https://sites.google.com/view/eclipx/colour-sort",img:"https://lh3.googleusercontent.com/d/1lPHo2Rs2s6gAllg1UU_DgjbXzYoWL2ia"},
+{title:"House Painter",genre:"Puzzle, Mobile",url:"https://sites.google.com/view/eclipx/house-painter",img:"https://lh3.googleusercontent.com/d/12od-8P4veuZ5DURU33eryolqZGQeObTm"},
+{title:"They Are Coming",genre:"Action, Horror",url:"https://sites.google.com/view/eclipx/they-are-coming",img:"https://lh3.googleusercontent.com/d/1Qf6WX4dZmBVvZuZ16_C9hKu44ZxK_SpV"},
+{title:"Island Expander",genre:"Simulator",url:"https://sites.google.com/view/eclipx/island-expander",img:"https://lh3.googleusercontent.com/d/1entRkQjGfoqBrgMDVZVLTEwOJFc4pS7P"},
+{title:"Crazy Plinko",genre:"Mobile",url:"https://sites.google.com/view/eclipx/crazy-plinko",img:"https://lh3.googleusercontent.com/d/1HuvueZS6istpZHVZhoUP0jDHk3wvtU5a"},
+{title:"2048 Snake",genre:"IO, Mobile",url:"https://sites.googleusercontent.com/d/1bhDhzrzMpyqFsWDaCJW_RIXAfYjmDGWg"},
+{title:"Animal Clinic",genre:"Simulator",url:"https://sites.google.com/view/eclipx/animal-clinic",img:"https://lh3.googleusercontent.com/d/1chyBCzuNml3kyQnaFReVhUtDY0usUvYQ"},
+{title:"Mr Racer",genre:"Simulator, Driving",url:"https://sites.google.com/view/eclipx/mr-racer",img:"https://lh3.googleusercontent.com/d/1Z3c-0Q4nq0y54HwEWaYBFpMG0jg-KOq3"}
+];
+
+const widescreenThumbnails = [
+{title:"COLLAB - COMING SOON",genre:"HEXAGL1TCHY X TetoBox",url:"https://sites.google.com/view/gl1tchy/error",img:"https://lh3.googleusercontent.com/d/1p8eZHzH6SSVfBWKwnOGhTQgfUGohy0lM"},
+{title:"Miku Colorful Stage",genre:"Featured",url:"https://sites.google.com/view/eclipx/miku-colorful-stage",img:"https://lh3.googleusercontent.com/d/1YmzK8O3WrmRhnW5FmFMI7CKF-9ZDf3oU"},
+{title:"Brawl Stars",genre:"New",url:"https://sites.google.com/view/eclipx/brawl-stars",img:"https://lh3.googleusercontent.com/d/1pMrDMXmHn7jjLM_qiZ8gHPHgbcR85yl8"},
+{title:"COLLAB - COMING SOON",genre:"HEXAGL1TCHY X TetoBox",url:"https://sites.google.com/view/gl1tchy/error",img:"https://lh3.googleusercontent.com/d/1p8eZHzH6SSVfBWKwnOGhTQgfUGohy0lM"},
+{title:"Gacha Life",genre:"New",url:"https://sites.google.com/view/eclipx/gacha-life",img:"https://lh3.googleusercontent.com/d/1ox8WQCrdy7utPnzUg-YI2p-Q8O-O5nVe"},
+{title:"Genshin Character Test",genre:"Featured",url:"https://sites.google.com/view/eclipx/genshin-test",img:"https://lh3.googleusercontent.com/d/11-ZZ7TPiFqsr3ijTP1FtcJT3QsrQTxQs"},
+{title:"COLLAB - COMING SOON",genre:"HEXAGL1TCHY X TetoBox",url:"https://sites.google.com/view/gl1tchy/error",img:"https://lh3.googleusercontent.com/d/1p8eZHzH6SSVfBWKwnOGhTQgfUGohy0lM"},
+{title:"Doki Doki Literature Club",genre:"Horror",url:"https://sites.google.com/view/gl1tchy/flag",img:"https://lh3.googleusercontent.com/d/1tiHjCDgYaSwEyML3vUb-KeIQNYBVqXcY"},
+{title:"COLLAB - COMING SOON",genre:"HEXAGL1TCHY X TetoBox",url:"https://sites.google.com/view/gl1tchy/error",img:"https://lh3.googleusercontent.com/d/1p8eZHzH6SSVfBWKwnOGhTQgfUGohy0lM"}
+];
+
+const finalRenderList=[];
+let regIdx=0,wideIdx=0,rowNumber=0;
+while(regIdx<regularGames.length){
+  const cycleStep=rowNumber%4;
+  if(cycleStep===0&&wideIdx<widescreenThumbnails.length){
+    finalRenderList.push({...widescreenThumbnails[wideIdx++],widescreen:true});
+    for(let i=0;i<4&&regIdx<regularGames.length;i++)finalRenderList.push(regularGames[regIdx++]);
+  }else if(cycleStep===2&&wideIdx<widescreenThumbnails.length){
+    for(let i=0;i<4&&regIdx<regularGames.length;i++)finalRenderList.push(regularGames[regIdx++]);
+    finalRenderList.push({...widescreenThumbnails[wideIdx++],widescreen:true});
+  }else{
+    for(let i=0;i<6&&regIdx<regularGames.length;i++)finalRenderList.push(regularGames[regIdx++]);
+  }
+  rowNumber++;
+}
+
+const gameRowsContainer=document.getElementById('game-rows-container');
+const gamesHTML=finalRenderList.map(game=>{
+  const wideClass=game.widescreen?' widescreen':'';
+  return `<a href="${game.url}" class="icon-card${wideClass}" data-title="${game.title.toLowerCase()}"><div class="icon-box"><img src="${game.img}" alt="${game.title}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%23151d2e%22/%3E%3Ctext x=%22100%22 y=%22105%22 fill=%22%23a5baff%22 font-size=%2216%22 text-anchor=%22middle%22 font-family=%22Arial%22%3EImage unavailable%3C/text%3E%3C/svg%3E"></div><div class="icon-title">${game.title}</div><div class="icon-genre">${game.genre}</div></a>`;
+}).join('');
+gameRowsContainer.innerHTML=`<div class="content-row"><div class="icon-grid-container">${gamesHTML}</div></div>`;
+lucide.createIcons();
+
+/* Shared PLATFORM localStorage keys and profile/personalisation integration. */
+const USER_STORAGE_KEYS={
+  name:"hexaglitchy.profileName",
+  avatar:"hexaglitchy.profileImage",
+  background:"hexaglitchy.backgroundImage",
+  accent:"hexaglitchy.accentColor",
+  backgroundOpacity:"hexaglitchy.backgroundOpacity",
+  backgroundPosition:"hexaglitchy.backgroundPosition",
+  reduceMotion:"hexaglitchy.reduceMotion",
+  theme:"hexaglitchy.theme"
+};
+const DEFAULT_PROFILE_IMAGE="https://lh3.googleusercontent.com/d/1VCc3e9udIs1ynYNUjaBY_MnsIfUwrLPL";
+const profileSettingsOverlay=document.getElementById("profile-settings-overlay");
+const profileNameInput=document.getElementById("profile-name-input");
+const profileImageInput=document.getElementById("profile-image-input");
+const backgroundImageInput=document.getElementById("background-image-input");
+const accentColorInput=document.getElementById("accent-color-input");
+const backgroundOpacityInput=document.getElementById("background-opacity-input");
+const backgroundOpacityValue=document.getElementById("background-opacity-value");
+const profileThemeInput=document.getElementById("profile-theme-input");
+const backgroundPositionInput=document.getElementById("background-position-input");
+const reduceMotionInput=document.getElementById("reduce-motion-input");
+const profilePreviewImage=document.getElementById("profile-preview-image");
+const profilePreviewName=document.getElementById("profile-preview-name");
+const profileStatus=document.getElementById("profile-settings-status");
+const themeToggle=document.getElementById("theme-toggle");
+const themeIconHolder=document.getElementById("theme-icon-holder");
+let pendingProfileImage=null;
+let pendingBackgroundImage=null;
+let currentTheme="dark";
+
+function readSetting(key){
+  try{return localStorage.getItem(key)}catch(error){console.warn("Unable to read saved settings:",error);return null}
+}
+function setTheme(theme,save=true){
+  if(!["dark","light","ash","pink"].includes(theme))theme="dark";
+  document.body.classList.toggle("light-mode",theme==="light");
+  document.body.classList.toggle("ash-grey-mode",theme==="ash");
+  document.body.classList.toggle("pink-mode",theme==="pink");
+  currentTheme=theme;
+  themeIconHolder.innerHTML=`<i data-lucide="${theme==="light"?"sun":"moon"}"></i>`;
+  themeToggle.setAttribute("aria-label",`Current theme: ${theme}. Toggle dark or light theme`);
+  if(save){try{localStorage.setItem(USER_STORAGE_KEYS.theme,theme)}catch(error){console.warn("Unable to save theme:",error)}}
+  if(window.lucide)lucide.createIcons();
+}
+function applyUserSettings(){
+  const name=readSetting(USER_STORAGE_KEYS.name);
+  const avatar=readSetting(USER_STORAGE_KEYS.avatar);
+  const background=readSetting(USER_STORAGE_KEYS.background);
+  const accent=readSetting(USER_STORAGE_KEYS.accent);
+  const savedOpacity=readSetting(USER_STORAGE_KEYS.backgroundOpacity);
+  const savedPosition=readSetting(USER_STORAGE_KEYS.backgroundPosition);
+  const reduceMotion=readSetting(USER_STORAGE_KEYS.reduceMotion)==="true";
+  const savedTheme=readSetting(USER_STORAGE_KEYS.theme);
+  const displayName=(name||"Guest").trim()||"Guest";
+
+  document.getElementById("header-profile-name").textContent=displayName;
+  document.getElementById("sidebar-profile-name").textContent=displayName;
+  document.querySelectorAll('[data-image-key="profile"]').forEach(img=>img.src=avatar||DEFAULT_PROFILE_IMAGE);
+  document.getElementById("sidebar-profile-image").src=avatar||DEFAULT_PROFILE_IMAGE;
+  profilePreviewName.textContent=displayName;
+  profilePreviewImage.src=avatar||DEFAULT_PROFILE_IMAGE;
+  if(document.activeElement!==profileNameInput)profileNameInput.value=name||"";
+
+  if(accent&&/^#[0-9a-f]{6}$/i.test(accent)){
+    document.documentElement.style.setProperty("--accent",accent);
+    accentColorInput.value=accent;
+  }else{
+    document.documentElement.style.removeProperty("--accent");
+    accentColorInput.value="#a5b4fc";
+  }
+  const opacity=savedOpacity===null?24:Math.max(0,Math.min(50,Number.isFinite(Number(savedOpacity))?Number(savedOpacity):24));
+  const position=["center","top","bottom"].includes(savedPosition)?savedPosition:"center";
+  const backgroundLayer=document.getElementById("user-background-layer");
+  backgroundLayer.style.opacity=String(opacity/100);
+  backgroundLayer.style.backgroundPosition=position;
+  backgroundLayer.style.backgroundImage=background?`url("${background}")`:"none";
+  document.body.classList.toggle("has-custom-background",Boolean(background));
+  backgroundOpacityInput.value=String(opacity);
+  backgroundPositionInput.value=position;
+  backgroundOpacityValue.textContent=`${opacity}%`;
+  reduceMotionInput.checked=reduceMotion;
+  document.body.classList.toggle("reduce-motion",reduceMotion);
+  if(["dark","light","ash","pink"].includes(savedTheme))setTheme(savedTheme,false);
+  else if(!currentTheme)setTheme("dark",false);
+  profileThemeInput.value=["dark","light","ash","pink"].includes(savedTheme)?savedTheme:currentTheme;
+}
+function openProfileSettings(){
+  applyUserSettings();
+  pendingProfileImage=null;pendingBackgroundImage=null;
+  profileImageInput.value="";backgroundImageInput.value="";
+  profileStatus.textContent="";
+  profileSettingsOverlay.classList.remove("is-hidden");
+  profileNameInput.focus();
+}
+function closeProfileSettings(){profileSettingsOverlay.classList.add("is-hidden")}
+function prepareImage(file,maxDimension=1800,quality=.82){
+  return new Promise((resolve,reject)=>{
+    if(!file||!file.type.startsWith("image/"))return reject(new Error("Please choose a valid image file."));
+    if(file.size>12*1024*1024)return reject(new Error("Please choose an image smaller than 12 MB."));
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("The image could not be read."));
+    reader.onload=()=>{
+      const image=new Image();
+      image.onerror=()=>reject(new Error("The selected file is not a supported image."));
+      image.onload=()=>{
+        const scale=Math.min(1,maxDimension/Math.max(image.naturalWidth,image.naturalHeight));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+        const context=canvas.getContext("2d");
+        if(!context)return reject(new Error("Your browser could not process this image."));
+        context.drawImage(image,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",quality));
+      };
+      image.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+document.getElementById("open-profile-settings").addEventListener("click",openProfileSettings);
+document.getElementById("sidebar-user-profile").addEventListener("click",openProfileSettings);
+document.getElementById("close-profile-settings").addEventListener("click",closeProfileSettings);
+profileSettingsOverlay.addEventListener("click",event=>{if(event.target===profileSettingsOverlay)closeProfileSettings()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!profileSettingsOverlay.classList.contains("is-hidden"))closeProfileSettings()});
+profileNameInput.addEventListener("input",()=>profilePreviewName.textContent=profileNameInput.value.trim()||"Guest");
+accentColorInput.addEventListener("input",()=>document.documentElement.style.setProperty("--accent",accentColorInput.value));
+backgroundOpacityInput.addEventListener("input",()=>{
+  const opacity=Number(backgroundOpacityInput.value);
+  document.getElementById("user-background-layer").style.opacity=String(opacity/100);
+  backgroundOpacityValue.textContent=`${opacity}%`;
+});
+backgroundPositionInput.addEventListener("change",()=>document.getElementById("user-background-layer").style.backgroundPosition=backgroundPositionInput.value);
+reduceMotionInput.addEventListener("change",()=>document.body.classList.toggle("reduce-motion",reduceMotionInput.checked));
+profileThemeInput.addEventListener("change",()=>setTheme(profileThemeInput.value,false));
+profileImageInput.addEventListener("change",async()=>{
+  const file=profileImageInput.files&&profileImageInput.files[0];if(!file)return;
+  profileStatus.textContent="Preparing profile picture…";
+  try{pendingProfileImage=await prepareImage(file,700,.84);profilePreviewImage.src=pendingProfileImage;profileStatus.textContent="Profile picture ready. Save changes to apply it."}
+  catch(error){profileStatus.textContent=error.message}
+});
+backgroundImageInput.addEventListener("change",async()=>{
+  const file=backgroundImageInput.files&&backgroundImageInput.files[0];if(!file)return;
+  profileStatus.textContent="Preparing background…";
+  try{pendingBackgroundImage=await prepareImage(file,1800,.80);profileStatus.textContent="Background ready. Save changes to apply it."}
+  catch(error){profileStatus.textContent=error.message}
+});
+document.getElementById("save-profile-button").addEventListener("click",()=>{
+  const displayName=profileNameInput.value.trim()||"Guest";
+  try{
+    localStorage.setItem(USER_STORAGE_KEYS.name,displayName);
+    localStorage.setItem(USER_STORAGE_KEYS.accent,accentColorInput.value);
+    localStorage.setItem(USER_STORAGE_KEYS.backgroundOpacity,backgroundOpacityInput.value);
+    localStorage.setItem(USER_STORAGE_KEYS.backgroundPosition,backgroundPositionInput.value);
+    localStorage.setItem(USER_STORAGE_KEYS.reduceMotion,String(reduceMotionInput.checked));
+    localStorage.setItem(USER_STORAGE_KEYS.theme,profileThemeInput.value);
+    if(pendingProfileImage)localStorage.setItem(USER_STORAGE_KEYS.avatar,pendingProfileImage);
+    if(pendingBackgroundImage)localStorage.setItem(USER_STORAGE_KEYS.background,pendingBackgroundImage);
+    applyUserSettings();
+    pendingProfileImage=null;pendingBackgroundImage=null;
+    profileStatus.textContent="Saved! Your other pages can now read these settings from localStorage.";
+  }catch(error){
+    profileStatus.textContent=error&&error.name==="QuotaExceededError"?"Browser storage is full. Try a smaller image or remove your saved background.":"Could not save these settings in this browser.";
+  }
+});
+document.getElementById("reset-background-button").addEventListener("click",()=>{
+  try{
+    localStorage.removeItem(USER_STORAGE_KEYS.background);
+    pendingBackgroundImage=null;backgroundImageInput.value="";
+    applyUserSettings();profileStatus.textContent="Custom background removed.";
+  }catch(error){profileStatus.textContent="Could not remove the saved background."}
+});
+document.getElementById("reset-profile-settings-button").addEventListener("click",()=>{
+  if(!window.confirm("Reset your saved profile and appearance settings on this site?"))return;
+  try{
+    [USER_STORAGE_KEYS.name,USER_STORAGE_KEYS.avatar,USER_STORAGE_KEYS.background,USER_STORAGE_KEYS.accent,USER_STORAGE_KEYS.backgroundOpacity,USER_STORAGE_KEYS.backgroundPosition,USER_STORAGE_KEYS.reduceMotion].forEach(key=>localStorage.removeItem(key));
+    pendingProfileImage=null;pendingBackgroundImage=null;profileImageInput.value="";backgroundImageInput.value="";
+    document.documentElement.style.removeProperty("--accent");
+    applyUserSettings();
+    profileStatus.textContent="Personalisation reset. Your selected theme has been kept.";
+  }catch(error){profileStatus.textContent="Could not reset personalisation in this browser."}
+});
+window.addEventListener("storage",event=>{
+  if(event.key===null||Object.values(USER_STORAGE_KEYS).includes(event.key))applyUserSettings();
+});
+themeToggle.addEventListener("click",()=>{
+  const nextTheme=currentTheme==="light"?"dark":currentTheme==="dark"?"light":"light";
+  setTheme(nextTheme);
+  profileThemeInput.value=nextTheme;
+});
+applyUserSettings();
+
+const mainScroll=document.getElementById('main-scroll');
+const heroBackdrop=document.getElementById('hero-backdrop');
+mainScroll.addEventListener('scroll',()=>{
+  const y=mainScroll.scrollTop;
+  heroBackdrop.style.opacity=Math.max(0,1-y/340);
+  heroBackdrop.style.transform=`translateY(${-y*.25}px)`;
+});
+document.getElementById('global-search').addEventListener('input',event=>{
+  const query=event.target.value.toLowerCase().trim();
+  document.querySelectorAll('.icon-card').forEach(card=>{
+    const searchable=`${card.dataset.title} ${card.querySelector('.icon-genre')?.textContent||''}`.toLowerCase();
+    card.style.display=searchable.includes(query)?'flex':'none';
+  });
+});
+lucide.createIcons();
+</script>
+</body>
+</html>
